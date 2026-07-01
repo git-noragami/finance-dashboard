@@ -1,0 +1,21 @@
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Environment Variables (Contains Secret Keys)
+.env
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local Database files
+instance/
+backend/instance/
+*.db
+
+# VS Code configurations
+.vscode/

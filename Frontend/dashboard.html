@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">FinanceDash</div>
+        <div class="nav-user">
+            <span id="welcome-user">Welcome, User</span>
+            <button id="logout-btn" class="btn-secondary">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="metrics-row">
+            <div class="card card-balance">
+                <h3>Current Balance</h3>
+                <p id="total-balance">₹0.00</p>
+            </div>
+            <div class="card card-income">
+                <h3>Total Income</h3>
+                <p id="total-income">₹0.00</p>
+            </div>
+            <div class="card card-expense">
+                <h3>Total Expenses</h3>
+                <p id="total-expenses">₹0.00</p>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="left-panel">
+                <div class="card form-card">
+                    <h3>Add New Transaction</h3>
+                    <form id="transaction-form">
+                        <div class="form-group">
+                            <label for="amount">Amount (₹)</label>
+                            <input type="number" id="amount" step="0.01" required placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="type">Type</label>
+                            <select id="type" required>
+                                <option value="expense">Expense</option>
+                                <option value="income">Income</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Investment">Investment</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description (Optional)</label>
+                            <input type="text" id="description" placeholder="Notes...">
+                        </div>
+                        <button type="submit" class="btn">Add Transaction</button>
+                    </form>
+                </div>
+
+                <div class="card filter-card">
+                    <h3>Filter Transactions</h3>
+                    <div class="filter-group">
+                        <label for="filter-start">Start Date</label>
+                        <input type="date" id="filter-start">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-end">End Date</label>
+                        <input type="date" id="filter-end">
+                    </div>
+                    <div class="filter-actions">
+                        <button id="apply-filters" class="btn">Apply</button>
+                        <button id="clear-filters" class="btn-secondary">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="card charts-card">
+                    <h3>Visual Analytics</h3>
+                    <div class="charts-wrapper">
+                        <div class="chart-box">
+                            <canvas id="categoryPieChart"></canvas>
+                        </div>
+                        <div class="chart-box">
+                            <canvas id="monthlyBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card list-card">
+                    <h3>Recent Transactions</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-rows">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
